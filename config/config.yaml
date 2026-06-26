@@ -1,0 +1,57 @@
+# ============ 登录信息 ============
+account:
+  # 登录方式: 'phone' 手机号 或 'qrcode' 二维码扫描
+  login_method: "qrcode"  # 推荐二维码，更安全
+  phone: ""               # 如使用手机号登录
+  password: ""            # 如使用手机号登录
+
+# ============ 抢票参数 ============
+target:
+  singer: ""              # 歌手名称，如 "Taylor Swift"
+  city: ""                # 城市，如 "北京"
+  date: ""                # 日期，如 "2026-12-25"
+  # 票价等级: 可选 "便宜", "中票", "贵" 或具体价格范围如 "100-300"
+  price_level: "中票"
+  # 是否允许选择多场次（如无指定日期）
+  multi_show: false
+
+# ============ 支付方式 ============
+payment:
+  # 'weixin' 微信支付 或 'alipay' 支付宝
+  method: "weixin"
+  # 是否自动支付（true时需手动确认支付金额，false时需手动操作）
+  auto_pay: false
+
+# ============ 通知设置 ============
+notify:
+  enabled: true
+  # 通知方式: 'email', 'dingtalk', 'wechat'
+  method: "email"
+  # Email 配置
+  email:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender: "your_email@gmail.com"
+    password: "your_app_password"
+    receiver: "your_email@gmail.com"
+  # 钉钉配置
+  dingtalk:
+    webhook: "https://oapi.dingtalk.com/robot/send?access_token=xxx"
+  # 企业微信配置
+  wechat:
+    webhook: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx"
+
+# ============ 高级设置 ============
+advanced:
+  # 浏览器类型: 'chrome' 或 'firefox'
+  browser: "chrome"
+  # 是否使用无头模式（不显示浏览器窗口）
+  headless: false
+  # 请求延迟（秒），避免被检测
+  request_delay: 0.5
+  # 重试次数
+  max_retries: 3
+  # 超时时间（秒）
+  timeout: 30
+  # 代理设置（可选，用于突破IP限制）
+  proxy: ""
